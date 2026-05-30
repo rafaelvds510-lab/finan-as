@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The Command Center — financial dashboard design system.
+   Dark mode is the default theme. All colors are HSL. */
+
+@layer base {
+  :root {
+    /* Deep navy/graphite base */
+    --background: 222 30% 7%;
+    --foreground: 210 30% 96%;
+
+    --card: 222 28% 10%;
+    --card-foreground: 210 30% 96%;
+
+    --popover: 222 28% 10%;
+    --popover-foreground: 210 30% 96%;
+
+    /* Cyan-teal primary (financial precision) */
+    --primary: 178 70% 48%;
+    --primary-foreground: 222 30% 7%;
+
+    --secondary: 222 22% 16%;
+    --secondary-foreground: 210 30% 96%;
+
+    --muted: 222 22% 14%;
+    --muted-foreground: 215 16% 65%;
+
+    --accent: 222 22% 18%;
+    --accent-foreground: 178 70% 70%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 22% 18%;
+    --input: 222 22% 16%;
+    --ring: 178 70% 48%;
+
+    --radius: 0.6rem;
+
+    /* Sidebar */
+    --sidebar-background: 222 32% 6%;
+    --sidebar-foreground: 215 16% 75%;
+    --sidebar-primary: 178 70% 48%;
+    --sidebar-primary-foreground: 222 30% 7%;
+    --sidebar-accent: 222 22% 12%;
+    --sidebar-accent-foreground: 210 30% 96%;
+    --sidebar-border: 222 22% 14%;
+    --sidebar-ring: 178 70% 48%;
+
+    /* Financial semantic colors */
+    --success: 152 65% 48%;          /* gains */
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 55%;           /* pending */
+    --warning-foreground: 222 30% 7%;
+    --gold: 43 88% 58%;              /* net worth highlight */
+    --gold-foreground: 222 30% 7%;
+    --loss: 0 72% 58%;
+    --loss-foreground: 0 0% 100%;
+
+    /* Chart palette */
+    --chart-1: 178 70% 48%;
+    --chart-2: 152 65% 48%;
+    --chart-3: 43 88% 58%;
+    --chart-4: 280 70% 65%;
+    --chart-5: 14 80% 60%;
+  }
+
+  /* Keep .dark identical so toggling never breaks the look */
+  .dark {
+    --background: 222 30% 7%;
+    --foreground: 210 30% 96%;
+    --card: 222 28% 10%;
+    --card-foreground: 210 30% 96%;
+    --popover: 222 28% 10%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 178 70% 48%;
+    --primary-foreground: 222 30% 7%;
+    --secondary: 222 22% 16%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 222 22% 14%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 222 22% 18%;
+    --accent-foreground: 178 70% 70%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 22% 18%;
+    --input: 222 22% 16%;
+    --ring: 178 70% 48%;
+    --sidebar-background: 222 32% 6%;
+    --sidebar-foreground: 215 16% 75%;
+    --sidebar-primary: 178 70% 48%;
+    --sidebar-primary-foreground: 222 30% 7%;
+    --sidebar-accent: 222 22% 12%;
+    --sidebar-accent-foreground: 210 30% 96%;
+    --sidebar-border: 222 22% 14%;
+    --sidebar-ring: 178 70% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+}
+
+@layer utilities {
+  .text-gain { color: hsl(var(--success)); }
+  .text-loss { color: hsl(var(--loss)); }
+  .text-gold { color: hsl(var(--gold)); }
+  .bg-gain-soft { background-color: hsl(var(--success) / 0.15); }
+  .bg-loss-soft { background-color: hsl(var(--loss) / 0.15); }
+  .bg-gold-soft { background-color: hsl(var(--gold) / 0.15); }
+}
